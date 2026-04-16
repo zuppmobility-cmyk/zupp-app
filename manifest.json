@@ -1,0 +1,14 @@
+{
+  "name": "Zupp",
+  "short_name": "Zupp",
+  "description": "Solicite corridas rápidas e seguras em Goiânia e Bonito-MS",
+  "start_url": "/?utm_source=pwa",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#22c55e",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "/favicon.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/favicon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

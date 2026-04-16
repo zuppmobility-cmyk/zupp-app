@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <title>Zupp Driver - App do Motorista</title>
+  <meta name="description" content="Zupp Driver — Painel do motorista. Gerencie corridas, ganhos e sua jornada." />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="manifest" href="/manifest-driver.json" />
+  <meta name="theme-color" content="#3b82f6" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Zupp Driver" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #0f172a;
+      color: #f1f5f9;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 24px;
+      padding: 36px 28px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1d4ed8;
+      color: #bfdbfe;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .logo-box {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 36px;
+      box-shadow: 0 8px 32px rgba(59,130,246,0.4);
+    }
+    h1 { font-size: 26px; font-weight: 800; color: #f1f5f9; margin-bottom: 8px; }
+    .sub { font-size: 14px; color: #94a3b8; margin-bottom: 28px; line-height: 1.5; }
+    .btn-primary {
+      display: block;
+      width: 100%;
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: white;
+      border: none;
+      border-radius: 14px;
+      padding: 15px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      margin-bottom: 12px;
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-secondary {
+      display: block;
+      width: 100%;
+      background: transparent;
+      color: #3b82f6;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      margin-bottom: 24px;
+      transition: background 0.2s;
+    }
+    .btn-secondary:hover { background: #1e3a5f22; }
+    .steps { text-align: left; background: #0f172a; border-radius: 16px; padding: 16px; }
+    .steps h3 { font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+    .step { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+    .step:last-child { margin-bottom: 0; }
+    .step-num { width: 22px; height: 22px; background: #1d4ed8; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .step-text { font-size: 13px; color: #94a3b8; line-height: 1.4; }
+    .step-text strong { color: #e2e8f0; }
+    .ios-note { margin-top: 8px; font-size: 11px; color: #64748b; }
+    .divider { font-size: 11px; color: #475569; margin: 16px 0; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">🚗 Motorista</div>
+    <div class="logo-box">🚙</div>
+    <h1>Zupp Driver</h1>
+    <p class="sub">Instale o app do motorista no seu celular e tenha o painel completo de corridas e ganhos na palma da mão.</p>
+
+    <button class="btn-primary" id="btn-install" style="display:none">⬇ Instalar Zupp Driver (Android)</button>
+  <a class="btn-primary" href="/driver-app" id="btn-open">Abrir Zupp Driver</a>
+    <a class="btn-secondary" href="/download">← Ver todos os apps</a>
+
+    <div class="steps">
+      <h3>Como instalar no celular</h3>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text"><strong>Android:</strong> Toque nos <strong>três pontinhos ⋮</strong> do navegador e selecione <strong>"Adicionar à tela inicial"</strong> ou <strong>"Instalar app"</strong></div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text"><strong>iPhone:</strong> Toque no ícone de <strong>compartilhar ⬆</strong> e depois em <strong>"Adicionar à tela de início"</strong></div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">O ícone <strong>"Zupp Driver"</strong> vai aparecer na sua tela inicial, igual a um app de verdade!</div>
+      </div>
+
+      <p class="ios-note">💡 Funciona offline e abre direto no painel do motorista</p>
+    </div>
+  </div>
+  <script>
+    // Registra service worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw-driver.js');
+    }
+
+    // Captura o prompt de instalação nativa do Android
+    let deferredPrompt;
+    const btnInstall = document.getElementById('btn-install');
+    const btnOpen = document.getElementById('btn-open');
+
+    window.addEventListener('beforeinstallprompt', function(e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      btnInstall.style.display = 'block';
+      btnOpen.style.display = 'none';
+    });
+
+    btnInstall.addEventListener('click', async function() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const result = await deferredPrompt.userChoice;
+      if (result.outcome === 'accepted') {
+        btnInstall.style.display = 'none';
+        btnOpen.style.display = 'block';
+      }
+      deferredPrompt = null;
+    });
+
+    window.addEventListener('appinstalled', function() {
+      btnInstall.style.display = 'none';
+      btnOpen.textContent = '✅ Abrir Zupp Driver';
+    });
+  </script>
+</body>
+</html>
